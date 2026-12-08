@@ -1,214 +1,121 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kufar Bounty</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --green: #10b981;
-      --red: #ef4444;
-      --gold: #f59e0b;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 14px 14px 135px; background: var(--bg); color: var(--text); }
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding: 14px; border-radius: 16px;
-      background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
-    }
-    .brand-title { font-size: 18px; font-weight: 800; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .badge {
-      padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .badge.off { background: rgba(239, 68, 68, 0.15); color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-    .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .sec-title {
-      font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; }
-    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; inset: 0; background: #334155; border-radius: 26px; transition: .2s; }
-    .slider:before {
-      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
-      background: #fff; border-radius: 50%; transition: .2s;
-    }
-    input:checked + .slider { background: var(--green); }
-    input:checked + .slider:before { transform: translateX(22px); }
-    .input-group { display: flex; gap: 8px; }
-    input[type="text"], input[type="number"] {
-      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
-      background: #0f172a; color: var(--text); font-size: 14px; outline: none;
-    }
-    .btn-icon {
-      padding: 0 16px; border-radius: 11px; border: none; background: var(--accent);
-      color: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
-    }
-    .q-card {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; background: #0f172a; border-radius: 11px; margin-top: 8px; border: 1px solid var(--border);
-    }
-    .q-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
-    .q-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
-    .q-dot.paused { background: #64748b; }
-    .q-name { font-size: 14px; font-weight: 600; }
-    .q-name.paused { color: var(--muted); text-decoration: line-through; }
-    .q-actions { display: flex; gap: 6px; }
-    .mini-btn {
-      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 12px; cursor: pointer;
-    }
-    .mini-btn.del { color: var(--red); border-color: rgba(239, 68, 68, 0.3); }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      padding: 8px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 500;
-      background: #0f172a; color: var(--muted); border: 1px solid var(--border); cursor: pointer;
-    }
-    .chip.active { background: rgba(59, 130, 246, 0.25); color: #fff; border-color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 6px; }
-    .danger-btn {
-      width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.12); color: var(--red); font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .tariff-card {
-      background: linear-gradient(145deg, #1e293b, #0f172a); border-radius: 16px; padding: 14px;
-      margin-bottom: 12px; border: 1px solid var(--border);
-    }
-    .tariff-card.pro { border-color: rgba(245, 158, 11, 0.55); }
-    .t-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .t-title { font-size: 16px; font-weight: 800; }
-    .t-price { font-size: 13px; font-weight: 700; color: var(--gold); background: rgba(245, 158, 11, 0.15); padding: 4px 10px; border-radius: 9px; }
-    .t-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-    .t-btn {
-      width: 100%; padding: 10px; border-radius: 10px; border: none;
-      background: var(--accent); color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;
-    }
-    .bottom-dock {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96);
-      border-top: 1px solid var(--border); padding: 10px 14px 12px;
-    }
-    .save-btn {
-      width: 100%; padding: 12px; border-radius: 12px; border: none; margin-bottom: 8px;
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .nav-btn {
-      padding: 8px 4px; border-radius: 10px; border: none; background: transparent;
-      color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .nav-btn.active { background: var(--card); color: #fff; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kufar Bounty</title>
+<script src="https://telegram.org"></script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--b:rgba(148,163,184,.18);--t:#f8fafc;--m:#94a3b8;--a:#3b82f6;--g:#10b981;--r:#ef4444;--au:#f59e0b}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{margin:0;padding:14px 14px 135px;background:var(--bg);color:var(--t)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--b)}
+.br{display:flex;align-items:center;gap:10px}
+.lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px}
+.bg{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(16,185,129,.15);color:var(--g);border:1px solid rgba(16,185,129,.35)}
+.bg.off{background:rgba(239,68,68,.15);color:var(--r);border-color:rgba(239,68,68,.35)}
+.pg{display:none}.pg.act{display:block}
+.cd{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--b)}
+.st{font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tr{display:flex;justify-content:space-between;align-items:center}
+.sw{position:relative;display:inline-block;width:48px;height:26px}.sw input{opacity:0;width:0;height:0}
+.sl{position:absolute;cursor:pointer;inset:0;background:#334155;border-radius:26px;transition:.2s}
+.sl:before{position:absolute;content:"";height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.sl{background:var(--g)}input:checked+.sl:before{transform:translateX(22px)}
+.ig{display:flex;gap:8px}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--b);background:#0f172a;color:var(--t);font-size:14px;outline:none}
+.bi{padding:0 16px;border-radius:11px;border:none;background:var(--a);color:#fff;font-size:20px;font-weight:700}
+.qc{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0f172a;border-radius:11px;margin-top:8px;border:1px solid var(--b)}
+.ql{display:flex;align-items:center;gap:10px;flex:1}
+.qd{width:10px;height:10px;border-radius:50%;background:var(--g)}.qd.p{background:#64748b}
+.qn{font-size:14px;font-weight:600}.qn.p{color:var(--m);text-decoration:line-through}
+.qa{display:flex;gap:6px}
+.mb{padding:6px 9px;border-radius:8px;border:1px solid var(--b);background:var(--card);color:var(--t);font-size:12px}
+.mb.d{color:var(--r);border-color:rgba(239,68,68,.3)}
+.ch-w{display:flex;flex-wrap:wrap;gap:7px}
+.ch{padding:8px 11px;border-radius:10px;font-size:12.5px;background:#0f172a;color:var(--m);border:1px solid var(--b)}
+.ch.act{background:rgba(59,130,246,.25);color:#fff;border-color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);margin-top:6px}
+.db{width:100%;padding:11px;border-radius:11px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.12);color:var(--r);font-size:13px;font-weight:600}
+.tc{background:linear-gradient(145deg,#1e293b,#0f172a);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--b)}
+.th{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tp{font-size:13px;font-weight:700;color:var(--au);background:rgba(245,158,11,.15);padding:4px 10px;border-radius:9px}
+.tb{width:100%;padding:10px;border-radius:10px;border:none;background:var(--a);color:#fff;font-weight:700;font-size:13.5px}
+.dk{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.96);border-top:1px solid var(--b);padding:10px 14px 12px}
+.sb{width:100%;padding:12px;border-radius:12px;border:none;margin-bottom:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:14px;font-weight:700}
+.nv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nb{padding:8px 4px;border-radius:10px;border:none;background:transparent;color:var(--m);font-size:12px;font-weight:600}
+.nb.act{background:var(--card);color:#fff}
+</style>
 </head>
 <body>
-
-  <div class="header">
-    <div class="brand">
-      <div class="logo">🎯</div>
-      <div>
-        <div class="brand-title">Kufar Bounty</div>
-        <div class="brand-sub">Умный радар выгодных лотов</div>
-      </div>
-    </div>
-    <div class="badge" id="statusBadge">● АКТИВЕН</div>
+<div class="hd">
+  <div class="br"><div class="lg">🎯</div><div><div style="font-size:18px;font-weight:800">Kufar Bounty</div><div style="font-size:11px;color:var(--m)">Радар выгодных лотов</div></div></div>
+  <div class="bg" id="sBg">● АКТИВЕН</div>
+</div>
+<div class="pg act" id="tab-hunt">
+  <div class="cd tr">
+    <div><div style="font-weight:700;font-size:14.5px">Фоновый мониторинг</div><div style="font-size:12px;color:var(--m)">Автопроверка каждые 10 мин</div></div>
+    <label class="sw"><input type="checkbox" id="isS" checked onchange="updBg()"><span class="sl"></span></label>
   </div>
-
-  <div class="tab-page active" id="tab-hunt">
-    <div class="card toggle-row">
-      <div>
-        <div style="font-weight:700;font-size:14.5px;">Фоновый мониторинг</div>
-        <div style="font-size:12px;color:var(--muted);">Автопроверка каждые 10 минут</div>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="isSearching" checked onchange="updateStatusBadge()" />
-        <span class="slider"></span>
-      </label>
-    </div>
-
-    <div class="card">
-      <div class="sec-title">
-        <span>🔎 Мои запросы</span>
-        <span style="font-size:11px;text-transform:none;">Нажмите для паузы</span>
-      </div>
-      <div class="input-group">
-        <input type="text" id="newQuery" placeholder="Например: iPhone 13 или PS4" />
-        <button class="btn-icon" onclick="addQuery()">+</button>
-      </div>
-      <div id="queriesList"></div>
-    </div>
+  <div class="cd">
+    <div class="st"><span>🔎 Мои запросы</span><span style="font-size:11px;text-transform:none">Тап = пауза</span></div>
+    <div class="ig"><input type="text" id="nQ" placeholder="Например: iPhone 13 или PS4"><button class="bi" onclick="addQ()">+</button></div>
+    <div id="qL"></div>
   </div>
-
-  <div class="tab-page" id="tab-filters">
-    <div class="card">
-      <div class="sec-title">
-        <span>📂 Категории Куфара</span>
-        <span style="color:var(--accent);cursor:pointer;text-transform:none;" onclick="clearCats()">Все</span>
-      </div>
-      <div class="chips" id="catChips"></div>
-    </div>
-
-    <div class="card">
-      <div class="sec-title">
-        <span>📍 Города и области</span>
-        <span style="color:var(--accent);cursor:pointer;text-transform:none;" onclick="clearCities()">Вся РБ</span>
-      </div>
-      <div class="input-group" style="margin-bottom:10px;">
-        <input type="text" id="newCity" placeholder="Добавить город (напр. Орша)" />
-        <button class="btn-icon" onclick="addCity()">+</button>
-      </div>
-      <div class="chips" id="cityChips"></div>
-    </div>
-
-    <div class="card">
-      <div class="sec-title">
-        <span>💰 Порог цены и скидки</span>
-        <span id="discLabel" style="color:var(--green);font-weight:800;">0%</span>
-      </div>
-      <div style="margin-bottom:12px;">
-        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Минимальная цена лота (BYN)</div>
-        <input type="number" id="minPrice" value="20" />
-      </div>
-      <div>
-        <div style="font-size:12px;color:var(--muted);">Минимальная скидка от рынка (%)</div>
-        <input type="range" id="discountRange" min="-50" max="80" step="5" value="0" oninput="document.getElementById('discLabel').textContent = this.value + '%'" />
-      </div>
-    </div>
-
-    <div class="card">
-      <button class="danger-btn" onclick="clearSeen()">🗑 Очистить историю просмотренных дублей</button>
-    </div>
+</div>
+<div class="pg" id="tab-filters">
+  <div class="cd">
+    <div class="st"><span>📂 Категории</span><span style="color:var(--a);text-transform:none" onclick="clrC()">Все</span></div>
+    <div class="ch-w" id="cC"></div>
   </div>
+  <div class="cd">
+    <div class="st"><span>📍 Города и области</span><span style="color:var(--a);text-transform:none" onclick="clrG()">Вся РБ</span></div>
+    <div class="ig" style="margin-bottom:10px"><input type="text" id="nG" placeholder="Город (напр. Орша)"><button class="bi" onclick="addG()">+</button></div>
+    <div class="ch-w" id="gC"></div>
+  </div>
+  <div class="cd">
+    <div class="st"><span>💰 Цена и скидка</span><span id="dL" style="color:var(--g);font-weight:800">0%</span></div>
+    <div style="margin-bottom:12px"><div style="font-size:12px;color:var(--m);margin-bottom:4px">Мин. цена (BYN)</div><input type="number" id="mP" value="20"></div>
+    <div><div style="font-size:12px;color:var(--m)">Мин. скидка от рынка (%)</div><input type="range" id="dR" min="-50" max="80" step="5" value="0" oninput="document.getElementById('dL').textContent=this.value+'%'"></div>
+  </div>
+  <div class="cd"><button class="db" onclick="snd({action:'clear_seen'})">🗑 Очистить историю дублей</button></div>
+</div>
+<div class="pg" id="tab-tariffs">
+  <div class="tc"><div class="th"><div style="font-weight:800">🥉 Новичок</div><div class="tp">250 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 3 запросов, 2 города, автопоиск на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'newbie'})">Выбрать Новичок</button></div>
+  <div class="tc" style="border-color:rgba(245,158,11,.55)"><div class="th"><div style="font-weight:800">🥈 Профи</div><div class="tp">500 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 10 запросов, 5 городов, быстрые уведомления на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'pro'})">Выбрать Профи</button></div>
+  <div class="tc"><div class="th"><div style="font-weight:800">🥇 Бизнес</div><div class="tp">1000 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">Безлимит запросов и городов Беларуси на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'business'})">Выбрать Бизнес</button></div>
+</div>
+<div class="dk">
+  <button class="sb" onclick="saveAll()">💾 Применить и запустить в боте</button>
+  <div class="nv">
+    <button class="nb act" onclick="swTab('hunt',this)">🎯 Охота</button>
+    <button class="nb" onclick="swTab('filters',this)">🎛 Фильтры</button>
+    <button class="nb" onclick="swTab('tariffs',this)">💎 Тарифы</button>
+  </div>
+</div>
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+if(tg){tg.ready();tg.expand();}
+const CATS=[{id:"phones",n:"📱 Смартфоны"},{id:"consoles",n:"🎮 Приставки"},{id:"laptops",n:"💻 Ноутбуки"},{id:"pc",n:"🖥 ПК"},{id:"tv",n:"📺 ТВ/Аудио"},{id:"auto",n:"🚗 Авто"},{id:"flats",n:"🏠 Квартиры"},{id:"men_clothes",n:"🧥 Муж. одежда"},{id:"women_clothes",n:"👗 Жен. одежда"},{id:"men_shoes",n:"👟 Муж. обувь"},{id:"women_shoes",n:"👠 Жен. обувь"}];
+const DEF={queries:{"iPhone 13":1,"iPhone XR":1,"PlayStation 4":1,"Nintendo":1},selected_categories:[],saved_cities:["Новополоцк","Полоцк","Витебская","Минск","Брест","Гомель","Гродно","Могилев"],selected_cities:["Новополоцк","Полоцк"],min_price:20,discount_percent:0,is_searching:true};
+let st=JSON.parse(localStorage.getItem("kb_v7")||"null")||DEF;
+function sv(){localStorage.setItem("kb_v7",JSON.stringify(st))}
+function swTab(n,b){document.querySelectorAll(".pg").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));document.getElementById("tab-"+n).classList.add("act");b.classList.add("act")}
+function updBg(){const on=document.getElementById("isS").checked;st.is_searching=on;const b=document.getElementById("sBg");b.textContent=on?"● АКТИВЕН":"● ПАУЗА";b.className=on?"bg":"bg off";sv()}
+function rQ(){const box=document.getElementById("qL");box.innerHTML="";Object.entries(st.queries).forEach(([q,a])=>{const d=document.createElement("div");d.className="qc";const sq=q.replace(/'/g,"\\'");d.innerHTML=`<div class="ql" onclick="tQ('${sq}')"><div class="qd ${a?'':'p'}"></div><div class="qn ${a?'':'p'}">${q}</div></div><div class="qa"><button class="mb" onclick="snd({action:'force_check',query:'${sq}'})">🔄</button><button class="mb d" onclick="dQ('${sq}')">✕</button></div>`;box.appendChild(d)})}
+function addQ(){const i=document.getElementById("nQ"),v=i.value.trim();if(v){st.queries[v]=1;i.value="";sv();rQ()}}
+function tQ(q){st.queries[q]=st.queries[q]?0:1;sv();rQ()}
+function dQ(q){delete st.queries[q];sv();rQ()}
+function rC(){const box=document.getElementById("cC");box.innerHTML="";CATS.forEach(c=>{const el=document.createElement("div");el.className="ch"+(st.selected_categories.includes(c.id)?" act":"");el.textContent=c.n;el.onclick=()=>{const idx=st.selected_categories.indexOf(c.id);idx>=0?st.selected_categories.splice(idx,1):st.selected_categories.push(c.id);sv();rC()};box.appendChild(el)})}
+function clrC(){st.selected_categories=[];sv();rC()}
+function rG(){const box=document.getElementById("gC");box.innerHTML="";st.saved_cities.forEach(c=>{const el=document.createElement("div");el.className="ch"+(st.selected_cities.includes(c)?" act":"");el.textContent=c;el.onclick=()=>{const idx=st.selected_cities.indexOf(c);idx>=0?st.selected_cities.splice(idx,1):st.selected_cities.push(c);sv();rG()};box.appendChild(el)})}
+function addG(){const i=document.getElementById("nG"),v=i.value.trim();if(v){if(!st.saved_cities.includes(v))st.saved_cities.push(v);if(!st.selected_cities.includes(v))st.selected_cities.push(v);i.value="";sv();rG()}}
+function clrG(){st.selected_cities=[];sv();rG()}
+function snd(o){sv();if(tg){tg.sendData(JSON.stringify(o));tg.close()}else{alert(JSON.stringify(o))}}
+function saveAll(){st.min_price=parseInt(document.getElementById("mP").value)||0;st.discount_percent=parseInt(document.getElementById("dR").value)||0;st.is_searching=document.getElementById("isS").checked;snd({action:"update_config",queries_map:st.queries,selected_categories:st.selected_categories,saved_cities:st.saved_cities,selected_cities:st.selected_cities,min_price:st.min_price,discount_percent:st.discount_percent,is_searching:st.is_searching})}
+document.getElementById("isS").checked=st.is_searching;document.getElementById("mP").value=st.min_price;document.getElementById("dR").value=st.discount_percent;document.getElementById("dL").textContent=st.discount_percent+"%";updBg();rQ();rC();rG();
+</script>
+</body>
+</html>
 
-  <div class="tab-page" id="tab-tariffs">
-    <div class="tariff-card">
-      <div class="t-head">
-        <div class="t-title">🥉 Новичок</div>
-        <div class="t-price">250 ⭐</div>
-      </div>
-      <div class="t-desc">До 3 активных запросов, 2 города и круглосуточный автопоиск на 30 дней.</div>
-      <button class="t-btn" onclick="buyTariff('newbie')">Выбрать Новичок</button>
-    </div>
-
-    <div class="tariff-card pro">
-      <div class="t-head">
-        <div class="t-title">🥈 Профи</div>
-        <div class="t-price">500 ⭐</div>
-      </div>
