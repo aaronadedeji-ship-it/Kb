@@ -9,133 +9,106 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-border: rgba(148, 163, 184, 0.14);
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
       --green: #10b981;
       --red: #ef4444;
       --gold: #f59e0b;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; padding: 16px 14px 135px; background: var(--bg); color: var(--text); }
-
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 14px 14px 135px; background: var(--bg); color: var(--text); }
     .header {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding: 14px 16px; border-radius: 18px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      margin-bottom: 14px; padding: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
       width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, #3b82f6, #8b5cf6);
       display: flex; align-items: center; justify-content: center; font-size: 20px;
-      box-shadow: 0 4px 12px var(--accent-glow);
     }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-title { font-size: 18px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: var(--muted); }
-    .status-pill {
-      padding: 6px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3);
+    .badge {
+      padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
     }
-    .status-pill.off { background: rgba(239, 68, 68, 0.15); color: var(--red); border-color: rgba(239, 68, 68, 0.3); }
-
-    .tab-page { display: none; animation: fadeIn 0.2s ease; }
+    .badge.off { background: rgba(239, 68, 68, 0.15); color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
+    .tab-page { display: none; }
     .tab-page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      border: 1px solid var(--card-border);
-    }
+    .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
     .sec-title {
       font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+      letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
     }
-
     .toggle-row { display: flex; justify-content: space-between; align-items: center; }
-    .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; inset: 0; background: #334155; border-radius: 28px; transition: .25s; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #334155; border-radius: 26px; transition: .2s; }
     .slider:before {
-      position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px;
-      background: #fff; border-radius: 50%; transition: .25s;
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: .2s;
     }
     input:checked + .slider { background: var(--green); }
     input:checked + .slider:before { transform: translateX(22px); }
-
     .input-group { display: flex; gap: 8px; }
     input[type="text"], input[type="number"] {
-      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--card-border);
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
       background: #0f172a; color: var(--text); font-size: 14px; outline: none;
     }
-    input:focus { border-color: var(--accent); }
     .btn-icon {
-      padding: 0 16px; border-radius: 12px; border: none; background: var(--accent);
+      padding: 0 16px; border-radius: 11px; border: none; background: var(--accent);
       color: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
     }
-
     .q-card {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; background: #0f172a; border-radius: 12px; margin-top: 8px;
-      border: 1px solid var(--card-border);
+      padding: 10px 12px; background: #0f172a; border-radius: 11px; margin-top: 8px; border: 1px solid var(--border);
     }
     .q-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
-    .q-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .q-dot.paused { background: #64748b; box-shadow: none; }
+    .q-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .q-dot.paused { background: #64748b; }
     .q-name { font-size: 14px; font-weight: 600; }
     .q-name.paused { color: var(--muted); text-decoration: line-through; }
     .q-actions { display: flex; gap: 6px; }
     .mini-btn {
-      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--card-border);
+      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 12px; cursor: pointer;
     }
-    .mini-btn.del { color: var(--red); border-color: rgba(239,68,68,0.25); }
-
+    .mini-btn.del { color: var(--red); border-color: rgba(239, 68, 68, 0.3); }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
-      padding: 8px 11px; border-radius: 11px; font-size: 12.5px; font-weight: 500;
-      background: #0f172a; color: var(--muted); border: 1px solid var(--card-border);
-      cursor: pointer; transition: 0.15s; user-select: none;
+      padding: 8px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 500;
+      background: #0f172a; color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
-    .chip.active {
-      background: rgba(59, 130, 246, 0.2); color: #fff; border-color: var(--accent);
-      box-shadow: 0 2px 10px var(--accent-glow);
-    }
-
-    .range-wrap { margin-top: 8px; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .chip.active { background: rgba(59, 130, 246, 0.25); color: #fff; border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 6px; }
     .danger-btn {
-      width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.35);
-      background: rgba(239,68,68,0.1); color: var(--red); font-size: 13px; font-weight: 600; cursor: pointer;
+      width: 100%; padding: 11px; border-radius: 11px; border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12); color: var(--red); font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
     .tariff-card {
-      background: linear-gradient(145deg, #1e293b, #0f172a); border-radius: 16px; padding: 15px;
-      margin-bottom: 12px; border: 1px solid var(--card-border); position: relative;
+      background: linear-gradient(145deg, #1e293b, #0f172a); border-radius: 16px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid var(--border);
     }
-    .tariff-card.pro { border-color: rgba(245, 158, 11, 0.5); }
+    .tariff-card.pro { border-color: rgba(245, 158, 11, 0.55); }
     .t-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .t-title { font-size: 16px; font-weight: 800; }
-    .t-price { font-size: 14px; font-weight: 700; color: var(--gold); background: rgba(245,158,11,0.15); padding: 4px 10px; border-radius: 10px; }
-    .t-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .t-price { font-size: 13px; font-weight: 700; color: var(--gold); background: rgba(245, 158, 11, 0.15); padding: 4px 10px; border-radius: 9px; }
+    .t-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .t-btn {
-      width: 100%; padding: 10px; border-radius: 11px; border: none;
-      background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      width: 100%; padding: 10px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
-
     .bottom-dock {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--card-border); padding: 10px 14px 12px;
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid var(--border); padding: 10px 14px 12px;
     }
     .save-btn {
-      width: 100%; padding: 12px; border-radius: 13px; border: none; margin-bottom: 10px;
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
-      font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(16,185,129,0.3);
+      width: 100%; padding: 12px; border-radius: 12px; border: none; margin-bottom: 8px;
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .nav-btn {
@@ -155,10 +128,9 @@
         <div class="brand-sub">Умный радар выгодных лотов</div>
       </div>
     </div>
-    <div class="status-pill" id="statusBadge">● АКТИВЕН</div>
+    <div class="badge" id="statusBadge">● АКТИВЕН</div>
   </div>
 
-  <!-- ВКЛАДКА 1: ОХОТА -->
   <div class="tab-page active" id="tab-hunt">
     <div class="card toggle-row">
       <div>
@@ -174,7 +146,7 @@
     <div class="card">
       <div class="sec-title">
         <span>🔎 Мои запросы</span>
-        <span style="font-size:11px;text-transform:none;">Нажмите на запрос для паузы</span>
+        <span style="font-size:11px;text-transform:none;">Нажмите для паузы</span>
       </div>
       <div class="input-group">
         <input type="text" id="newQuery" placeholder="Например: iPhone 13 или PS4" />
@@ -184,7 +156,6 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА 2: ФИЛЬТРЫ -->
   <div class="tab-page" id="tab-filters">
     <div class="card">
       <div class="sec-title">
@@ -215,5 +186,29 @@
         <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Минимальная цена лота (BYN)</div>
         <input type="number" id="minPrice" value="20" />
       </div>
-      <div class="range-wrap">
-        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Минимальная скидка от рынка (%)</div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);">Минимальная скидка от рынка (%)</div>
+        <input type="range" id="discountRange" min="-50" max="80" step="5" value="0" oninput="document.getElementById('discLabel').textContent = this.value + '%'" />
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="danger-btn" onclick="clearSeen()">🗑 Очистить историю просмотренных дублей</button>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-tariffs">
+    <div class="tariff-card">
+      <div class="t-head">
+        <div class="t-title">🥉 Новичок</div>
+        <div class="t-price">250 ⭐</div>
+      </div>
+      <div class="t-desc">До 3 активных запросов, 2 города и круглосуточный автопоиск на 30 дней.</div>
+      <button class="t-btn" onclick="buyTariff('newbie')">Выбрать Новичок</button>
+    </div>
+
+    <div class="tariff-card pro">
+      <div class="t-head">
+        <div class="t-title">🥈 Профи</div>
+        <div class="t-price">500 ⭐</div>
+      </div>
