@@ -10,7 +10,7 @@ document.write('<scr'+'ipt src="https://telegram.'+'org/js/telegram-web-app.js">
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--b:rgba(148,163,184,.18);--t:#f8fafc;--m:#94a3b8;--a:#3b82f6;--g:#10b981;--r:#ef4444;--au:#f59e0b}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-body{margin:0;padding:14px 14px 135px;background:var(--bg);color:var(--t)}
+body{margin:0;padding:14px 14px 145px;background:var(--bg);color:var(--t)}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--b)}
 .br{display:flex;align-items:center;gap:10px}
 .lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px}
@@ -27,13 +27,16 @@ input:checked+.sl{background:var(--g)}input:checked+.sl:before{transform:transla
 .ig{display:flex;gap:8px}
 input[type=text],input[type=number]{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--b);background:#0f172a;color:var(--t);font-size:14px;outline:none}
 .bi{padding:0 16px;border-radius:11px;border:none;background:var(--a);color:#fff;font-size:20px;font-weight:700}
-.qc{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0f172a;border-radius:11px;margin-top:8px;border:1px solid var(--b)}
-.ql{display:flex;align-items:center;gap:10px;flex:1}
-.qd{width:10px;height:10px;border-radius:50%;background:var(--g)}.qd.p{background:#64748b}
-.qn{font-size:14px;font-weight:600}.qn.p{color:var(--m);text-decoration:line-through}
+.qc{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0f172a;border-radius:11px;margin-top:8px;border:1px solid var(--b);transition:.15s}
+.qc.sel{border-color:var(--a);background:rgba(59,130,246,.12)}
+.ql{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.chk{width:20px;height:20px;border-radius:6px;border:2px solid #475569;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}
+.chk.on{background:var(--a);border-color:var(--a)}
+.qn{font-size:14px;font-weight:600}.qn.p{color:var(--m)}
 .qa{display:flex;gap:6px}
 .mb{padding:6px 9px;border-radius:8px;border:1px solid var(--b);background:var(--card);color:var(--t);font-size:12px}
 .mb.d{color:var(--r);border-color:rgba(239,68,68,.3)}
+.run-sel{width:100%;margin-top:10px;padding:11px;border-radius:11px;border:none;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-weight:700;font-size:13.5px}
 .ch-w{display:flex;flex-wrap:wrap;gap:7px}
 .ch{padding:8px 11px;border-radius:10px;font-size:12.5px;background:#0f172a;color:var(--m);border:1px solid var(--b)}
 .ch.act{background:rgba(59,130,246,.25);color:#fff;border-color:var(--a)}
@@ -61,9 +64,10 @@ input[type=range]{width:100%;accent-color:var(--a);margin-top:6px}
     <label class="sw"><input type="checkbox" id="isS" checked onchange="updBg()"><span class="sl"></span></label>
   </div>
   <div class="cd">
-    <div class="st"><span>🔎 Мои запросы</span><span style="font-size:11px;text-transform:none">Тап = пауза</span></div>
+    <div class="st"><span>🔎 Выберите запросы для охоты</span><span style="color:var(--a);text-transform:none;cursor:pointer" onclick="selAllQ()">Все / Снять</span></div>
     <div class="ig"><input type="text" id="nQ" placeholder="Например: iPhone 13 или PS4"><button class="bi" onclick="addQ()">+</button></div>
     <div id="qL"></div>
+    <button class="run-sel" id="runSelBtn" onclick="runSelected()">🚀 Проверить выбранные (0)</button>
   </div>
 </div>
 <div class="pg" id="tab-filters">
@@ -102,11 +106,29 @@ const tg=getTg();
 if(tg){tg.ready();tg.expand();}
 const CATS=[{id:"phones",n:"📱 Смартфоны"},{id:"consoles",n:"🎮 Приставки"},{id:"laptops",n:"💻 Ноутбуки"},{id:"pc",n:"🖥 ПК"},{id:"tv",n:"📺 ТВ/Аудио"},{id:"auto",n:"🚗 Авто"},{id:"flats",n:"🏠 Квартиры"},{id:"men_clothes",n:"🧥 Муж. одежда"},{id:"women_clothes",n:"👗 Жен. одежда"},{id:"men_shoes",n:"👟 Муж. обувь"},{id:"women_shoes",n:"👠 Жен. обувь"}];
 const DEF={queries:{"iPhone 13":1,"iPhone XR":1,"PlayStation 4":1,"Nintendo":1},selected_categories:[],saved_cities:["Новополоцк","Полоцк","Витебская","Минск","Брест","Гомель","Гродно","Могилев"],selected_cities:["Новополоцк","Полоцк"],min_price:20,discount_percent:0,is_searching:true};
-let st=JSON.parse(localStorage.getItem("kb_v10")||"null")||DEF;
-function sv(){localStorage.setItem("kb_v10",JSON.stringify(st))}
+let st=JSON.parse(localStorage.getItem("kb_v11")||"null")||DEF;
+function sv(){localStorage.setItem("kb_v11",JSON.stringify(st))}
 function swTab(n,b){document.querySelectorAll(".pg").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));document.getElementById("tab-"+n).classList.add("act");b.classList.add("act")}
 function updBg(){const on=document.getElementById("isS").checked;st.is_searching=on;const b=document.getElementById("sBg");b.textContent=on?"● АКТИВЕН":"● ПАУЗА";b.className=on?"bg":"bg off";sv()}
-function rQ(){const box=document.getElementById("qL");box.innerHTML="";Object.entries(st.queries).forEach(([q,a])=>{const d=document.createElement("div");d.className="qc";const sq=q.replace(/'/g,"\\'");d.innerHTML=`<div class="ql" onclick="tQ('${sq}')"><div class="qd ${a?'':'p'}"></div><div class="qn ${a?'':'p'}">${q}</div></div><div class="qa"><button class="mb" onclick="forceCheck('${sq}')">🔄</button><button class="mb d" onclick="dQ('${sq}')">✕</button></div>`;box.appendChild(d)})}
+function rQ(){
+  const box=document.getElementById("qL");box.innerHTML="";
+  let cnt=0;
+  Object.entries(st.queries).forEach(([q,a])=>{
+    if(a) cnt++;
+    const d=document.createElement("div");
+    d.className="qc"+(a?" sel":"");
+    const sq=q.replace(/'/g,"\\'");
+    d.innerHTML=`<div class="ql" onclick="tQ('${sq}')"><div class="chk ${a?'on':''}">${a?'✓':''}</div><div class="qn ${a?'':'p'}">${q}</div></div><div class="qa"><button class="mb" onclick="forceCheck('${sq}')">🔄</button><button class="mb d" onclick="dQ('${sq}')">✕</button></div>`;
+    box.appendChild(d);
+  });
+  document.getElementById("runSelBtn").textContent=`🚀 Проверить выбранные (${cnt})`;
+}
+function selAllQ(){
+  const vals=Object.values(st.queries);
+  const target=vals.every(v=>v===1)?0:1;
+  Object.keys(st.queries).forEach(k=>st.queries[k]=target);
+  sv();rQ();
+}
 function addQ(){const i=document.getElementById("nQ"),v=i.value.trim();if(v){st.queries[v]=1;i.value="";sv();rQ()}}
 function tQ(q){st.queries[q]=st.queries[q]?0:1;sv();rQ()}
 function dQ(q){delete st.queries[q];sv();rQ()}
@@ -118,6 +140,10 @@ function clrG(){st.selected_cities=[];sv();rG()}
 function toB64(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function snd(o){sv();const link="https://t."+"me/Cashme29bot?start=cfg_"+toB64(JSON.stringify(o));const w=getTg();if(w&&w.openTelegramLink){w.openTelegramLink(link);w.close();}else{window.location.href=link;}}
 function forceCheck(q){snd({a:"f",q:q});}
+function runSelected(){
+  const active=Object.entries(st.queries).filter(([k,v])=>v===1).map(([k])=>k);
+  if(active.length) snd({a:"f",qs:active});
+}
 function clearSeen(){snd({a:"x"});}
 function buyTariff(k){snd({a:"t",t:k});}
 function saveAll(){st.min_price=parseInt(document.getElementById("mP").value)||0;st.discount_percent=parseInt(document.getElementById("dR").value)||0;st.is_searching=document.getElementById("isS").checked;snd({a:"u",q:st.queries,c:st.selected_categories,g:st.selected_cities,p:st.min_price,d:st.discount_percent,s:st.is_searching?1:0});}
