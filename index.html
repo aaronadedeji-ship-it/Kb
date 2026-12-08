@@ -81,12 +81,12 @@ input[type=range]{width:100%;accent-color:var(--a);margin-top:6px}
     <div style="margin-bottom:12px"><div style="font-size:12px;color:var(--m);margin-bottom:4px">Мин. цена (BYN)</div><input type="number" id="mP" value="20"></div>
     <div><div style="font-size:12px;color:var(--m)">Мин. скидка от рынка (%)</div><input type="range" id="dR" min="-50" max="80" step="5" value="0" oninput="document.getElementById('dL').textContent=this.value+'%'"></div>
   </div>
-  <div class="cd"><button class="db" onclick="snd({action:'clear_seen'})">🗑 Очистить историю дублей</button></div>
+  <div class="cd"><button class="db" onclick="clearSeen()">🗑 Очистить историю дублей</button></div>
 </div>
 <div class="pg" id="tab-tariffs">
-  <div class="tc"><div class="th"><div style="font-weight:800">🥉 Новичок</div><div class="tp">250 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 3 запросов, 2 города, автопоиск на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'newbie'})">Выбрать Новичок</button></div>
-  <div class="tc" style="border-color:rgba(245,158,11,.55)"><div class="th"><div style="font-weight:800">🥈 Профи</div><div class="tp">500 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 10 запросов, 5 городов, быстрые уведомления на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'pro'})">Выбрать Профи</button></div>
-  <div class="tc"><div class="th"><div style="font-weight:800">🥇 Бизнес</div><div class="tp">1000 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">Безлимит запросов и городов Беларуси на 30 дней.</div><button class="tb" onclick="snd({action:'buy_tariff',tariff:'business'})">Выбрать Бизнес</button></div>
+  <div class="tc"><div class="th"><div style="font-weight:800">🥉 Новичок</div><div class="tp">250 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 3 запросов, 2 города, автопоиск на 30 дней.</div><button class="tb" onclick="buyTariff('newbie')">Выбрать Новичок</button></div>
+  <div class="tc" style="border-color:rgba(245,158,11,.55)"><div class="th"><div style="font-weight:800">🥈 Профи</div><div class="tp">500 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">До 10 запросов, 5 городов, быстрые уведомления на 30 дней.</div><button class="tb" onclick="buyTariff('pro')">Выбрать Профи</button></div>
+  <div class="tc"><div class="th"><div style="font-weight:800">🥇 Бизнес</div><div class="tp">1000 ⭐</div></div><div style="font-size:13px;color:var(--m);margin-bottom:10px">Безлимит запросов и городов Беларуси на 30 дней.</div><button class="tb" onclick="buyTariff('business')">Выбрать Бизнес</button></div>
 </div>
 <div class="dk">
   <button class="sb" onclick="saveAll()">💾 Применить и запустить в боте</button>
@@ -102,11 +102,11 @@ const tg=getTg();
 if(tg){tg.ready();tg.expand();}
 const CATS=[{id:"phones",n:"📱 Смартфоны"},{id:"consoles",n:"🎮 Приставки"},{id:"laptops",n:"💻 Ноутбуки"},{id:"pc",n:"🖥 ПК"},{id:"tv",n:"📺 ТВ/Аудио"},{id:"auto",n:"🚗 Авто"},{id:"flats",n:"🏠 Квартиры"},{id:"men_clothes",n:"🧥 Муж. одежда"},{id:"women_clothes",n:"👗 Жен. одежда"},{id:"men_shoes",n:"👟 Муж. обувь"},{id:"women_shoes",n:"👠 Жен. обувь"}];
 const DEF={queries:{"iPhone 13":1,"iPhone XR":1,"PlayStation 4":1,"Nintendo":1},selected_categories:[],saved_cities:["Новополоцк","Полоцк","Витебская","Минск","Брест","Гомель","Гродно","Могилев"],selected_cities:["Новополоцк","Полоцк"],min_price:20,discount_percent:0,is_searching:true};
-let st=JSON.parse(localStorage.getItem("kb_v8")||"null")||DEF;
-function sv(){localStorage.setItem("kb_v8",JSON.stringify(st))}
+let st=JSON.parse(localStorage.getItem("kb_v10")||"null")||DEF;
+function sv(){localStorage.setItem("kb_v10",JSON.stringify(st))}
 function swTab(n,b){document.querySelectorAll(".pg").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));document.getElementById("tab-"+n).classList.add("act");b.classList.add("act")}
 function updBg(){const on=document.getElementById("isS").checked;st.is_searching=on;const b=document.getElementById("sBg");b.textContent=on?"● АКТИВЕН":"● ПАУЗА";b.className=on?"bg":"bg off";sv()}
-function rQ(){const box=document.getElementById("qL");box.innerHTML="";Object.entries(st.queries).forEach(([q,a])=>{const d=document.createElement("div");d.className="qc";const sq=q.replace(/'/g,"\\'");d.innerHTML=`<div class="ql" onclick="tQ('${sq}')"><div class="qd ${a?'':'p'}"></div><div class="qn ${a?'':'p'}">${q}</div></div><div class="qa"><button class="mb" onclick="snd({action:'force_check',query:'${sq}'})">🔄</button><button class="mb d" onclick="dQ('${sq}')">✕</button></div>`;box.appendChild(d)})}
+function rQ(){const box=document.getElementById("qL");box.innerHTML="";Object.entries(st.queries).forEach(([q,a])=>{const d=document.createElement("div");d.className="qc";const sq=q.replace(/'/g,"\\'");d.innerHTML=`<div class="ql" onclick="tQ('${sq}')"><div class="qd ${a?'':'p'}"></div><div class="qn ${a?'':'p'}">${q}</div></div><div class="qa"><button class="mb" onclick="forceCheck('${sq}')">🔄</button><button class="mb d" onclick="dQ('${sq}')">✕</button></div>`;box.appendChild(d)})}
 function addQ(){const i=document.getElementById("nQ"),v=i.value.trim();if(v){st.queries[v]=1;i.value="";sv();rQ()}}
 function tQ(q){st.queries[q]=st.queries[q]?0:1;sv();rQ()}
 function dQ(q){delete st.queries[q];sv();rQ()}
@@ -115,8 +115,12 @@ function clrC(){st.selected_categories=[];sv();rC()}
 function rG(){const box=document.getElementById("gC");box.innerHTML="";st.saved_cities.forEach(c=>{const el=document.createElement("div");el.className="ch"+(st.selected_cities.includes(c)?" act":"");el.textContent=c;el.onclick=()=>{const idx=st.selected_cities.indexOf(c);idx>=0?st.selected_cities.splice(idx,1):st.selected_cities.push(c);sv();rG()};box.appendChild(el)})}
 function addG(){const i=document.getElementById("nG"),v=i.value.trim();if(v){if(!st.saved_cities.includes(v))st.saved_cities.push(v);if(!st.selected_cities.includes(v))st.selected_cities.push(v);i.value="";sv();rG()}}
 function clrG(){st.selected_cities=[];sv();rG()}
-function snd(o){sv();const w=getTg();if(w){w.sendData(JSON.stringify(o));w.close()}else{alert("Откройте через кнопку в боте!")}}
-function saveAll(){st.min_price=parseInt(document.getElementById("mP").value)||0;st.discount_percent=parseInt(document.getElementById("dR").value)||0;st.is_searching=document.getElementById("isS").checked;snd({action:"update_config",queries_map:st.queries,selected_categories:st.selected_categories,saved_cities:st.saved_cities,selected_cities:st.selected_cities,min_price:st.min_price,discount_percent:st.discount_percent,is_searching:st.is_searching})}
+function toB64(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function snd(o){sv();const link="https://t."+"me/Cashme29bot?start=cfg_"+toB64(JSON.stringify(o));const w=getTg();if(w&&w.openTelegramLink){w.openTelegramLink(link);w.close();}else{window.location.href=link;}}
+function forceCheck(q){snd({a:"f",q:q});}
+function clearSeen(){snd({a:"x"});}
+function buyTariff(k){snd({a:"t",t:k});}
+function saveAll(){st.min_price=parseInt(document.getElementById("mP").value)||0;st.discount_percent=parseInt(document.getElementById("dR").value)||0;st.is_searching=document.getElementById("isS").checked;snd({a:"u",q:st.queries,c:st.selected_categories,g:st.selected_cities,p:st.min_price,d:st.discount_percent,s:st.is_searching?1:0});}
 document.getElementById("isS").checked=st.is_searching;document.getElementById("mP").value=st.min_price;document.getElementById("dR").value=st.discount_percent;document.getElementById("dL").textContent=st.discount_percent+"%";updBg();rQ();rC();rG();
 </script>
 </body>
